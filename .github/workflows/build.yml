@@ -1,0 +1,68 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-linux:
+    name: Build on Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get install -y gcc clang
+
+      - name: Build trc
+        run: make
+
+      - name: Compile hello.tr
+        run: |
+          ./trc examples/hello.tr -o examples/hello.ll
+          clang examples/hello.ll runtime/trace_rt.c -o examples/hello
+
+      - name: Run hello
+        run: ./examples/hello
+
+      - name: Compile causal_demo.tr
+        run: |
+          ./trc examples/causal_demo.tr -o examples/causal_demo.ll
+          clang examples/causal_demo.ll runtime/trace_rt.c -o examples/causal_demo
+
+      - name: Run causal_demo
+        run: ./examples/causal_demo
+
+      - name: Compile calculator.tr
+        run: |
+          ./trc examples/calculator.tr -o examples/calculator.ll
+          clang examples/calculator.ll runtime/trace_rt.c -o examples/calculator
+
+      - name: Run calculator
+        run: ./examples/calculator
+
+  build-windows:
+    name: Build on Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up MinGW
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-clang
+
+      - name: Build trc
+        shell: pwsh
+        run: .\build.ps1
+
+      - name: Compile and run hello.tr
+        shell: pwsh
+        run: .\build.ps1 run-hello
+
+      - name: Compile and run calculator.tr
+        shell: pwsh
+        run: .\build.ps1 run-calc

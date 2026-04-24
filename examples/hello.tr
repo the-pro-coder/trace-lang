@@ -1,0 +1,6 @@
+// Hello, World in Trace
+
+fn main() -> void {
+    println("Hello, World from Trace!");
+    println("The language that knows WHY.");
+}

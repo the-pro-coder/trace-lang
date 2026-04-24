@@ -1,0 +1,92 @@
+// Trace Causal Calculator
+// Every result remembers every operation that produced it.
+// Ask `why result;` at any point to see the full history.
+
+fn add(a: causal int, b: causal int) -> causal int {
+    return a + b;
+}
+
+fn subtract(a: causal int, b: causal int) -> causal int {
+    return a - b;
+}
+
+fn multiply(a: causal int, b: causal int) -> causal int {
+    return a * b;
+}
+
+fn divide(a: causal int, b: causal int) -> causal int {
+    return a / b;
+}
+
+// Demonstrates causality across a chain of multiple operations.
+// Each step remembers the step before it.
+fn chain_ops(x: causal int) -> causal int {
+    let causal step1: causal int = add(x, 10);
+    let causal step2: causal int = multiply(step1, 2);
+    let causal step3: causal int = subtract(step2, 5);
+    return step3;
+}
+
+fn main() -> void {
+    println("================================");
+    println("     Trace Causal Calculator    ");
+    println("================================");
+
+    // Declaring values as causal means every computation
+    // that touches them will be recorded in a chain.
+    let causal a: causal int = 20;
+    let causal b: causal int = 4;
+
+    println("a = 20,  b = 4");
+    println("");
+
+    // Each result is also causal — the chain grows with each operation.
+    let causal sum:      causal int = add(a, b);
+    let causal diff:     causal int = subtract(a, b);
+    let causal product:  causal int = multiply(a, b);
+    let causal quotient: causal int = divide(a, b);
+
+    print("a + b = "); println(sum);
+    print("a - b = "); println(diff);
+    print("a * b = "); println(product);
+    print("a / b = "); println(quotient);
+
+    println("");
+    println("--- Chained: ((a + 10) * 2) - 5 ---");
+    let causal chained: causal int = chain_ops(a);
+    print("result = "); println(chained);
+
+    // --- WHY queries ---
+    // This is the unique power of Trace: ask any causal value
+    // WHY it has its current value and get the full origin chain.
+
+    println("");
+    println("================================");
+    println("   WHY is sum what it is?");
+    println("================================");
+    why sum;
+
+    println("");
+    println("================================");
+    println("   WHY is product what it is?");
+    println("================================");
+    why product;
+
+    println("");
+    println("================================");
+    println("   WHY is chained what it is?");
+    println("================================");
+    why chained;
+
+    // trace prints value + its immediate chain label inline
+    println("");
+    println("--- Inline trace ---");
+    trace sum;
+    trace product;
+    trace chained;
+
+    println("");
+    println("================================");
+    println("   No other language can do this.");
+    println("================================");
+}

@@ -1,0 +1,52 @@
+// Trace — causal tracking demo
+//
+// This program demonstrates Trace's core feature: every causal value
+// carries its origin history. The 'why' keyword reveals that history.
+
+fn double_value(x: causal int) -> causal int {
+    return x + x;
+}
+
+fn compute_score(base: causal int, multiplier: int) -> causal int {
+    return base + multiplier;
+}
+
+fn main() -> void {
+    // A causal variable tracks WHERE its value came from.
+    let causal score: causal int = 42;
+
+    // Augment the chain by passing through a causal function.
+    let causal doubled: causal int = double_value(score);
+
+    println("Score doubled:");
+    println(doubled);
+
+    // Ask WHY a value is what it is — prints the causal chain.
+    why score;
+    why doubled;
+
+    // cause blocks annotate a scope with a semantic label.
+    // Everything computed inside is tagged with that label in the chain.
+    cause "reading player input" {
+        let causal input_score: causal int = 100;
+        why input_score;
+    }
+
+    // trace prints the value AND its current chain label inline.
+    let causal result: causal int = compute_score(score, 10);
+    trace result;
+
+    // Conditional on a causal value — the condition itself is auditable.
+    if doubled > 50 {
+        println("Score is high.");
+    } else {
+        println("Score is low.");
+    }
+
+    // A simple loop
+    let i: int = 0;
+    while i < 3 {
+        println(i);
+        i = i + 1;
+    }
+}

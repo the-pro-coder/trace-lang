@@ -1,0 +1,20 @@
+# Compiler binary
+trc
+trc.exe
+
+# Generated LLVM IR
+*.ll
+
+# Compiled example binaries
+examples/*.exe
+examples/hello
+examples/causal_demo
+examples/calculator
+
+# Object files
+*.o
+*.a
+
+# OS noise
+.DS_Store
+Thumbs.db
